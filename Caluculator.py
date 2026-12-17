@@ -1,14 +1,14 @@
 def addition(a,b):
-    print(a+b)
+    return(a+b)
 def subtraction(a,b):
-    print(a-b)
+    return(a-b)
 def multiplication(a,b):
-    print(a*b)
+    return(a*b)
 def division(a,b):
     if b==0:
-        print("Division by 0 not possible")
+        return(None)
     else:
-        print(a/b)
+        return(a/b)
 
 while True:
     print("1.Add")
@@ -17,23 +17,69 @@ while True:
     print("4.Divide")
     print("5.Exit")
 
-    choice=int(input("Enter choice:"))
+    try:
+        choice=int(input("Enter choice:"))
+    except:
+        print("Invalid choice")
+        continue
     if choice > 5 or choice < 1:
         print("Choice not available")
         continue
     elif choice== 5:
         print("Exiting...")
         break    
-    a=int(input("Enter first number:"))
-    b=int(input("Enter second number:"))
-
+    try:
+        a=int(input("Enter first number:"))
+        b=int(input("Enter second number:"))
+    except:
+        print("Invalid input")
+        continue
     if choice==1:
-        addition(a,b)
+        result=addition(a,b)
+        print("Result:",result)
+        
     elif choice==2:
-        subtraction(a,b)
+        result=subtraction(a,b)
+        print("Result:",result)
     elif choice==3:
-        multiplication(a,b)
+        result=multiplication(a,b)
+        print("Result:",result)
     elif choice==4:
-        division(a,b)
-    
+        result=division(a,b)
+        if result is None:
+            print("Cannit divide by zero")
+        else:
+            print("Result:",result)  
+    while True:
+                option=input("Enter operator (+ - * / or exit):")
+                if option=="exit":
+                    print("Thankyou for using")
+                    break
+                elif option not in ["+","-","*","/"]:
+                    print("Invalid option")
+                    continue
+                try:
+                    c=int(input("Enter the next number:"))
+                except:
+                    print("Invalid input")
+                    continue
+                if option=="+":
+                    addition(result,c)
+                    print("Result:",result)
+                    result+=result
+                elif option=="-":
+                    subtraction(result,c)
+                    result+=result
+                    print("Result:",result)
+                elif option=="*":
+                    multiplication(result,c)
+                    result+=result
+                    print("Result:",result)
+                elif option=="/":
+                    division(result,c)
+                    result+=result
+                    print("Result:",result)
+
+               
+
 
